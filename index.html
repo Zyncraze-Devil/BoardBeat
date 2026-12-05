@@ -1,0 +1,506 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#1E3A8A">
+<title>BoardBeat — Board Exam Countdown &amp; Study Planner</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 120 120'%3E%3Crect x='4' y='4' width='112' height='112' rx='28' fill='%231E3A8A'/%3E%3Ccircle cx='60' cy='60' r='30' fill='none' stroke='white' stroke-width='8' stroke-dasharray='188.5' stroke-dashoffset='47' stroke-linecap='round' transform='rotate(-90 60 60)'/%3E%3Ccircle cx='30' cy='60' r='7' fill='%2310B981'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=JetBrains+Mono:wght@500;700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false">
+  <defs>
+    <linearGradient id="lg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#1E3A8A"/>
+      <stop offset="1" stop-color="#0F172A"/>
+    </linearGradient>
+  </defs>
+  <symbol id="logo" viewBox="0 0 120 120">
+    <rect x="4" y="4" width="112" height="112" rx="28" fill="url(#lg)"/>
+    <circle cx="60" cy="60" r="30" fill="none" stroke="#fff" stroke-width="8" stroke-linecap="round" stroke-dasharray="188.5" stroke-dashoffset="47" transform="rotate(-90 60 60)"/>
+    <path d="M60 60V40M60 60l13 7" stroke="#fff" stroke-width="6" stroke-linecap="round" fill="none"/>
+    <circle cx="30" cy="60" r="7" fill="#10B981"/>
+  </symbol>
+  <symbol id="i-trash" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 6h18M8 6V4h8v2M6 6l1 14h10l1-14M10 11v5M14 11v5"/></symbol>
+  <symbol id="i-plus" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 5v14M5 12h14"/></symbol>
+  <symbol id="i-cal" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="17" rx="3"/><path d="M3 10h18M8 2v4M16 2v4"/></symbol>
+  <symbol id="i-check" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 13l4 4L19 7"/></symbol>
+  <symbol id="i-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"/></symbol>
+  <symbol id="i-bell" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M18 8a6 6 0 0 0-12 0c0 7-3 9-3 9h18s-3-2-3-9"/><path d="M13.73 21a2 2 0 0 1-3.46 0"/></symbol>
+  <symbol id="i-user" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></symbol>
+  <symbol id="i-warn" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M10.29 3.86L1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0z"/><line x1="12" y1="9" x2="12" y2="13"/><line x1="12" y1="17" x2="12.01" y2="17"/></symbol>
+  <symbol id="i-book" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/></symbol>
+  <symbol id="i-target" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><circle cx="12" cy="12" r="6"/><circle cx="12" cy="12" r="2"/></symbol>
+  <symbol id="i-vol" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"/><path d="M15.54 8.46a5 5 0 0 1 0 7.07"/><path d="M19.07 4.93a10 10 0 0 1 0 14.14"/></symbol>
+  <symbol id="i-spark" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l1.9 5.8L20 10.5l-5.2 3.8L16.5 20 12 16.5 7.5 20l1.7-5.7L4 10.5l6.1-1.7z"/></symbol>
+</svg>
+<canvas id="fxCanvas" aria-hidden="true"></canvas>
+
+<!-- Splash intro -->
+<div id="splash" aria-hidden="true">
+  <svg class="s-logo" viewBox="0 0 120 120" width="116" height="116">
+    <rect x="4" y="4" width="112" height="112" rx="28" fill="url(#lg)" stroke="rgba(255,255,255,.25)" stroke-width="2"/>
+    <circle class="ring" cx="60" cy="60" r="30" fill="none" stroke="#fff" stroke-width="8" stroke-linecap="round" stroke-dasharray="188.5" stroke-dashoffset="47" transform="rotate(-90 60 60)"/>
+    <path class="hand" d="M60 60V40M60 60l13 7" stroke="#fff" stroke-width="6" stroke-linecap="round" fill="none"/>
+    <circle class="dot" cx="30" cy="60" r="7" fill="#10B981"/>
+  </svg>
+  <div class="s-name">
+    <span style="--i:0">B</span><span style="--i:1">o</span><span style="--i:2">a</span><span style="--i:3">r</span><span style="--i:4">d</span><span class="b" style="--i:5">B</span><span class="b" style="--i:6">e</span><span class="b" style="--i:7">a</span><span class="b" style="--i:8">t</span>
+  </div>
+  <p class="s-tag">Every day counts. Every chapter matters.</p>
+</div>
+
+<!-- Top Navigation Shell -->
+<header class="topbar rise" style="--i:0">
+  <div class="topbar-inner">
+    <div class="brand">
+      <svg class="hlogo" viewBox="0 0 120 120" role="img" aria-label="BoardBeat logo"><use href="#logo"/></svg>
+      <div>
+        <div class="brand-name">BoardBeat</div>
+        <div class="brand-sub" id="brandSub">Board Exam Command Desk</div>
+      </div>
+    </div>
+
+    <nav class="desk-nav" aria-label="Primary">
+      <button type="button" class="nav-btn" data-view="today" aria-current="page"><svg class="ic"><use href="#i-target"/></svg>Today</button>
+      <button type="button" class="nav-btn" data-view="exams"><svg class="ic"><use href="#i-cal"/></svg>Exams &amp; Dates</button>
+      <button type="button" class="nav-btn" data-view="plan"><svg class="ic"><use href="#i-book"/></svg>Study Plan</button>
+      <button type="button" class="nav-btn" data-view="account"><svg class="ic"><use href="#i-user"/></svg>Account</button>
+    </nav>
+
+    <div class="top-actions">
+      <span class="sync-pill" id="syncPill" title="Account sync status">Local</span>
+      <button type="button" class="icon-btn on" id="soundBtn" title="Toggle sound effects" aria-label="Toggle sound effects">
+        <svg class="ic"><use href="#i-vol"/></svg>
+      </button>
+      <button type="button" class="icon-btn" id="icsBtn" title="Export schedule to Google Calendar / .ics" aria-label="Export to Calendar">
+        <svg class="ic"><use href="#i-cal"/></svg>
+      </button>
+      <button type="button" class="icon-btn" id="notifBtn" title="Toggle daily reminders" aria-label="Toggle reminders">
+        <svg class="ic"><use href="#i-bell"/></svg>
+      </button>
+      <button type="button" class="icon-btn" id="themeBtn" title="Toggle dark mode" aria-label="Toggle theme">
+        <svg class="ic"><use href="#i-sun"/></svg>
+      </button>
+      <button type="button" class="user-pill" id="userPill" title="Account &amp; Sync">
+        <span class="avatar" id="userAvatar">G</span>
+        <span class="user-label" id="userLabel">Sign in</span>
+      </button>
+    </div>
+  </div>
+</header>
+
+<main class="shell">
+  <!-- Persistent Next Exam + Readiness Strip -->
+  <section id="hero" class="rise" style="--i:1" aria-label="Next exam countdown"></section>
+
+  <!-- VIEW 1: TODAY -->
+  <section id="view-today" class="view rise" style="--i:2" aria-label="Today's study plan">
+    <div id="quickStartBar" class="quickstart-card" hidden>
+      <div>
+        <span class="eyebrow" style="color:var(--pri)">Welcome to BoardBeat</span>
+        <h3>Set up your board tracker in seconds</h3>
+        <p>Load a ready-made CBSE 2027 timetable with practicals &amp; chapters, or add your own subjects.</p>
+      </div>
+      <div class="qs-actions">
+        <button type="button" class="btn" id="qsDemo12"><svg class="ic"><use href="#i-spark"/></svg>Quick-Start Class 12</button>
+        <button type="button" class="btn soft" id="qsDemo10">Quick-Start Class 10</button>
+        <button type="button" class="link-btn" data-jump="exams">Add custom</button>
+      </div>
+    </div>
+
+    <div id="warningsBar" class="warnings-stack"></div>
+
+    <!-- Progress Dashboard -->
+    <div class="dash-grid" id="dashGrid">
+      <div class="dash-card dash-ring-card">
+        <svg class="ring-svg" viewBox="0 0 64 64" width="58" height="58" aria-hidden="true">
+          <circle class="ring-bg" cx="32" cy="32" r="26"/>
+          <circle class="ring-fg" id="dashRingFg" cx="32" cy="32" r="26" stroke-dasharray="163.36" stroke-dashoffset="163.36"/>
+        </svg>
+        <div>
+          <b id="dashReadiness">0%</b>
+          <span>Overall Readiness</span>
+        </div>
+      </div>
+      <div class="dash-card c-blue">
+        <b id="dashExamsCount">0</b>
+        <span>Upcoming Exams</span>
+      </div>
+      <div class="dash-card c-emerald">
+        <b id="dashChapsDone">0/0</b>
+        <span>Chapters Done</span>
+      </div>
+      <div class="dash-card c-amber">
+        <b id="dashStreakVal">0d</b>
+        <span>Study Streak</span>
+      </div>
+    </div>
+
+    <div class="grid-2">
+      <div class="panel">
+        <div class="panel-head">
+          <div>
+            <span class="eyebrow">Daily Action Plan</span>
+            <h2>What to study today</h2>
+          </div>
+          <span class="streak-badge" id="streakBadge" title="Consecutive days completing at least one chapter">0d streak</span>
+        </div>
+        <p class="muted-lead" id="todaySummary">Add exams and chapters to generate your prioritized daily plan.</p>
+        <div id="todayList" class="task-list"></div>
+      </div>
+
+      <div class="stack-col">
+        <div class="panel">
+          <div class="panel-head">
+            <div>
+              <span class="eyebrow">Streak &amp; Achievements</span>
+              <h2>Consistency Badges</h2>
+            </div>
+            <span class="streak-badge" id="streakStatusPill">Keep it going</span>
+          </div>
+          <div class="week-strip" id="weekStrip" aria-label="7-day study activity"></div>
+          <div class="badges-grid" id="badgesGrid"></div>
+        </div>
+
+        <div class="panel">
+          <div class="panel-head">
+            <div>
+              <span class="eyebrow">Subject Readiness</span>
+              <h2>Preparation Pulse</h2>
+            </div>
+            <button type="button" class="link-btn" data-jump="plan">Manage chapters</button>
+          </div>
+          <div id="readinessList" class="readiness-list"></div>
+        </div>
+
+        <div class="panel">
+          <div class="panel-head">
+            <div>
+              <span class="eyebrow">Coming Up Next</span>
+              <h2>Important Milestones</h2>
+            </div>
+            <button type="button" class="link-btn" data-jump="exams">All dates</button>
+          </div>
+          <div id="upcomingMilestones" class="mini-list"></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- VIEW 2: EXAMS & IMPORTANT DATES -->
+  <section id="view-exams" class="view" hidden aria-label="Exams and important dates">
+    <div class="grid-2">
+      <div class="stack-col">
+        <div class="panel">
+          <div class="panel-head">
+            <div>
+              <span class="eyebrow">Board Schedule</span>
+              <h2>Add Board Exam</h2>
+            </div>
+          </div>
+          <div class="seg" role="group" aria-label="How to add exam">
+            <button type="button" id="tabC" aria-pressed="true">Custom</button>
+            <button type="button" id="tabP" aria-pressed="false">CBSE 2027 Preset</button>
+          </div>
+
+          <form id="addForm" class="fields">
+            <label>Subject
+              <input id="subj" required maxlength="60" placeholder="e.g. Physics" autocomplete="off">
+            </label>
+            <div class="two">
+              <label>Date<input id="date" type="date" required></label>
+              <label>Time (IST)<input id="time" type="time" value="10:30" required></label>
+            </div>
+            <button class="btn" type="submit"><svg class="ic"><use href="#i-plus"/></svg>Add Exam</button>
+          </form>
+
+          <div id="preset" hidden>
+            <div class="seg" role="group" aria-label="Class">
+              <button type="button" data-cls="12" aria-pressed="true">Class 12</button>
+              <button type="button" data-cls="10" aria-pressed="false">Class 10</button>
+            </div>
+            <div id="picks"></div>
+            <div class="two">
+              <button class="btn soft" id="selAll" type="button">Select all</button>
+              <button class="btn" id="addSel" type="button" disabled>Add selected</button>
+            </div>
+            <p class="note">CBSE 2027 datesheet (10:30 AM IST). Items marked “Verify” should be cross-checked at cbse.gov.in.</p>
+          </div>
+        </div>
+
+        <div class="panel">
+          <div class="panel-head">
+            <div>
+              <span class="eyebrow">Beyond Theory Papers</span>
+              <h2>Add Important Date</h2>
+            </div>
+            <button type="button" class="link-btn" id="loadMilePresets">Load CBSE milestones</button>
+          </div>
+          <form id="mileForm" class="fields">
+            <div class="two">
+              <label>Category
+                <select id="mCat">
+                  <option value="practical">Practical / Viva</option>
+                  <option value="admit">Admit Card</option>
+                  <option value="preboard">Pre-Board</option>
+                  <option value="result">Result Day</option>
+                  <option value="other">Other Milestone</option>
+                </select>
+              </label>
+              <label>Date<input id="mDate" type="date" required></label>
+            </div>
+            <label>Title / Details
+              <input id="mTitle" required maxlength="70" placeholder="e.g. Physics Practical &amp; Viva" autocomplete="off">
+            </label>
+            <button class="btn soft" type="submit"><svg class="ic"><use href="#i-plus"/></svg>Add Important Date</button>
+          </form>
+        </div>
+      </div>
+
+      <div class="stack-col">
+        <div class="panel">
+          <div class="panel-head">
+            <div>
+              <span class="eyebrow">Countdown List</span>
+              <h2>All Board Exams</h2>
+            </div>
+            <button type="button" class="link-btn" id="icsBtn2">Export .ics</button>
+          </div>
+          <div id="list"></div>
+        </div>
+
+        <div class="panel">
+          <div class="panel-head">
+            <div>
+              <span class="eyebrow">Checkpoints</span>
+              <h2>Practicals, Admit Cards &amp; Results</h2>
+            </div>
+          </div>
+          <div id="mileList"></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- VIEW 3: STUDY PLAN (PREPARATION TIMELINE) -->
+  <section id="view-plan" class="view" hidden aria-label="Preparation timeline per subject">
+    <div class="grid-2">
+      <div class="panel">
+        <div class="panel-head">
+          <div>
+            <span class="eyebrow">Syllabus Tracker</span>
+            <h2>Add Chapter or Topic</h2>
+          </div>
+          <button type="button" class="link-btn" id="seedChaptersBtn">Auto-fill starter chapters</button>
+        </div>
+        <form id="chapForm" class="fields">
+          <label>Subject
+            <select id="cSubjSelect" required></select>
+          </label>
+          <label>Chapter / Topic Name
+            <input id="cTitle" required maxlength="80" placeholder="e.g. Electrostatics &amp; Capacitance" autocomplete="off">
+          </label>
+          <div class="two">
+            <label>Target Finish Date
+              <input id="cTarget" type="date" required>
+            </label>
+            <label>Priority
+              <select id="cPrio">
+                <option value="high">High weightage</option>
+                <option value="med" selected>Standard</option>
+                <option value="low">Quick revision</option>
+              </select>
+            </label>
+          </div>
+          <button class="btn" type="submit"><svg class="ic"><use href="#i-plus"/></svg>Add Chapter</button>
+        </form>
+      </div>
+
+      <div class="panel">
+        <div class="panel-head">
+          <div>
+            <span class="eyebrow">Progress by Subject</span>
+            <h2>Preparation Timeline</h2>
+          </div>
+          <span class="mono-stat" id="overallPct">0% done</span>
+        </div>
+        <div id="chapSubjectFilter" class="filter-chips"></div>
+        <div id="chapGroups"></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- VIEW 4: ACCOUNT (CREATE ACCOUNT / LOGIN / PROFILE) -->
+  <section id="view-account" class="view" hidden aria-label="Student account and cross-device sync">
+    <!-- Signed-out: Login & Create Account -->
+    <div id="authGuestCard" class="auth-shell">
+      <div class="auth-intro">
+        <span class="eyebrow">Cross-Device Sync</span>
+        <h2>Take your board countdown everywhere.</h2>
+        <p>Create a free student account with your personal details. Sign in from your phone, laptop, or school computer to access your exact exam dates, practicals, and chapter progress.</p>
+        <ul class="auth-perks">
+          <li><strong>Saved to your account</strong> — never lose your timetable on browser refresh or device switch.</li>
+          <li><strong>Personalized defaults</strong> — tailored to your Class, Board, and Stream.</li>
+          <li><strong>Local guest import</strong> — any exams you added before signing up are automatically saved to your new account.</li>
+        </ul>
+      </div>
+
+      <div class="panel auth-box">
+        <div class="seg" role="group" aria-label="Account mode">
+          <button type="button" id="authTabSignUp" aria-pressed="true">Create Account</button>
+          <button type="button" id="authTabSignIn" aria-pressed="false">Sign In</button>
+        </div>
+
+        <div id="authErr" class="auth-error" hidden role="alert"></div>
+
+        <!-- Create Account Form -->
+        <form id="registerForm" class="fields">
+          <label>Full Name
+            <input id="regName" required maxlength="60" placeholder="e.g. Aarav Sharma" autocomplete="name">
+          </label>
+          <label>Email Address
+            <input id="regEmail" type="email" required placeholder="aarav@example.com" autocomplete="email">
+          </label>
+          <div class="two">
+            <label>Class
+              <select id="regGrade">
+                <option value="12" selected>Class 12</option>
+                <option value="11">Class 11</option>
+                <option value="10">Class 10</option>
+              </select>
+            </label>
+            <label>Board
+              <select id="regBoard">
+                <option value="CBSE" selected>CBSE</option>
+                <option value="ICSE / ISC">ICSE / ISC</option>
+                <option value="State Board">State Board</option>
+                <option value="IB / Cambridge">IB / Cambridge</option>
+              </select>
+            </label>
+          </div>
+          <div class="two">
+            <label>Stream
+              <select id="regStream">
+                <option value="Science" selected>Science</option>
+                <option value="Commerce">Commerce</option>
+                <option value="Humanities">Humanities</option>
+                <option value="General">General (Class 10)</option>
+              </select>
+            </label>
+            <label>School (optional)
+              <input id="regSchool" maxlength="80" placeholder="e.g. DPS R.K. Puram">
+            </label>
+          </div>
+          <div class="two">
+            <label>Password
+              <input id="regPass" type="password" required minlength="6" placeholder="Min. 6 characters" autocomplete="new-password">
+            </label>
+            <label>Confirm Password
+              <input id="regPass2" type="password" required minlength="6" placeholder="Re-enter password" autocomplete="new-password">
+            </label>
+          </div>
+          <button class="btn" type="submit" id="regSubmitBtn">Create Account &amp; Sync</button>
+        </form>
+
+        <!-- Sign In Form -->
+        <form id="loginForm" class="fields" hidden>
+          <label>Email Address
+            <input id="logEmail" type="email" required placeholder="you@example.com" autocomplete="email">
+          </label>
+          <label>Password
+            <input id="logPass" type="password" required placeholder="Enter your password" autocomplete="current-password">
+          </label>
+          <button class="btn" type="submit" id="logSubmitBtn">Sign In to My Account</button>
+        </form>
+      </div>
+    </div>
+
+    <!-- Signed-in: Profile & Personal Details -->
+    <div id="authProfileCard" class="grid-2" hidden>
+      <div class="panel">
+        <div class="panel-head">
+          <div>
+            <span class="eyebrow">Student Profile</span>
+            <h2 id="profHeading">Your Details</h2>
+          </div>
+          <span class="sync-badge">Synced across devices</span>
+        </div>
+        <form id="profileForm" class="fields">
+          <label>Full Name
+            <input id="profName" required maxlength="60">
+          </label>
+          <label>Email Address
+            <input id="profEmail" disabled>
+          </label>
+          <div class="two">
+            <label>Class
+              <select id="profGrade">
+                <option value="12">Class 12</option>
+                <option value="11">Class 11</option>
+                <option value="10">Class 10</option>
+              </select>
+            </label>
+            <label>Board
+              <select id="profBoard">
+                <option value="CBSE">CBSE</option>
+                <option value="ICSE / ISC">ICSE / ISC</option>
+                <option value="State Board">State Board</option>
+                <option value="IB / Cambridge">IB / Cambridge</option>
+              </select>
+            </label>
+          </div>
+          <div class="two">
+            <label>Stream
+              <select id="profStream">
+                <option value="Science">Science</option>
+                <option value="Commerce">Commerce</option>
+                <option value="Humanities">Humanities</option>
+                <option value="General">General</option>
+              </select>
+            </label>
+            <label>School
+              <input id="profSchool" maxlength="80">
+            </label>
+          </div>
+          <div class="two">
+            <button class="btn" type="submit">Save Profile</button>
+            <button class="btn soft danger-soft" type="button" id="logoutBtn">Sign Out</button>
+          </div>
+        </form>
+      </div>
+
+      <div class="panel">
+        <div class="panel-head">
+          <div>
+            <span class="eyebrow">Account Summary</span>
+            <h2>Anywhere Access</h2>
+          </div>
+        </div>
+        <p class="muted-lead">Sign in on any browser or phone using <strong id="profEmailCopy"></strong> and your password to load your live exam countdown, practical dates, and study plan.</p>
+        <div class="stat-grid" id="accountStats"></div>
+        <div class="two" style="margin-top:16px">
+          <button type="button" class="btn soft" id="icsBtn3"><svg class="ic"><use href="#i-cal"/></svg>Export .ics</button>
+          <button type="button" class="btn soft" id="syncNowBtn">Sync Now</button>
+        </div>
+      </div>
+    </div>
+  </section>
+</main>
+
+<!-- Mobile Bottom Navigation -->
+<nav class="mob-nav" aria-label="Mobile navigation">
+  <button type="button" class="mob-btn" data-view="today" aria-current="page"><svg class="ic"><use href="#i-target"/></svg><span>Today</span></button>
+  <button type="button" class="mob-btn" data-view="exams"><svg class="ic"><use href="#i-cal"/></svg><span>Exams</span></button>
+  <button type="button" class="mob-btn" data-view="plan"><svg class="ic"><use href="#i-book"/></svg><span>Plan</span></button>
+  <button type="button" class="mob-btn" data-view="account"><svg class="ic"><use href="#i-user"/></svg><span>Account</span></button>
+</nav>
+
+<div id="toast" role="status" aria-live="polite"></div>
+<script src="app.js"></script>
+</body>
+</html>
